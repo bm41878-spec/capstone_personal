@@ -1,1 +1,1 @@
-# capstone_personal
+# capstone25-pick-pixel
