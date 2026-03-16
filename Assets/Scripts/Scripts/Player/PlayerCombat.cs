@@ -1,6 +1,7 @@
 using UnityEngine;
 using DimensionRift.Utils;
 using DimensionRift.Weapons;
+using DimensionRift.Managers;
 
 namespace DimensionRift.Player
 {
@@ -33,10 +34,30 @@ namespace DimensionRift.Player
         public WeaponType CurrentWeaponType => currentWeaponType;
         public float SkillCooldownTimer => skillCooldownTimer;
 
+        [Header("시작 시 자동 장착")]
+        [SerializeField] private bool autoEquipOnStart = true;
+
         private void Awake()
         {
             stats = GetComponent<PlayerStats>();
             controller = GetComponent<PlayerController>();
+        }
+
+        private void Start()
+        {
+            // GameManager가 있으면 선택된 무기 사용, 없으면 Inspector에서 설정된 무기 사용
+            if (autoEquipOnStart)
+            {
+                if (GameManager.Instance != null)
+                {
+                    SetWeapon(GameManager.Instance.SelectedWeapon);
+                }
+                else
+                {
+                    // GameManager 없이 테스트할 때 Inspector의 currentWeaponType 값 사용
+                    SetWeapon(currentWeaponType);
+                }
+            }
         }
 
         private void Update()
